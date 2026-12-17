@@ -1,0 +1,462 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ==========================================================================
+   Hallmark #4 Swiss International — Dual-Theme Semantic Design Tokens
+   Light Default: Crisp Gallery Proof Sheet
+   Dark Counterpart: Obsidian Swiss Studio
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg-canvas: #FFFFFF;
+  --bg-surface-1: #F6F6F4;
+  --bg-surface-2: #ECECE8;
+  --border-rule: #111111;
+  --border-hairline: #D4D4CE;
+  --ink-primary: #000000;
+  --ink-secondary: #40403E;
+  --accent-primary: #FF3300;
+  --accent-ink: #C82800;
+  --accent-bg: rgba(255, 51, 0, 0.08);
+  --status-ok: #047857;
+  --status-ok-bg: rgba(4, 120, 87, 0.09);
+  --status-warn: #B45309;
+  --status-warn-bg: rgba(180, 83, 9, 0.1);
+  --status-danger: #B91C1C;
+  --status-danger-bg: rgba(185, 28, 28, 0.09);
+  --stage-grid: rgba(17, 17, 17, 0.055);
+  --stage-shadow: 0 28px 54px -22px rgba(0, 0, 0, 0.28), 0 8px 18px -10px rgba(0, 0, 0, 0.16);
+  --card-paper: #FDFCFA;
+  --card-paper-edge: #D6D3CB;
+  --card-ink: #111111;
+  --foil-base-1: #161618;
+  --foil-base-2: #242428;
+  --foil-text: #F2E8D5;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0A0A0B;
+  --bg-surface-1: #141416;
+  --bg-surface-2: #1E1E22;
+  --border-rule: #EAEAE6;
+  --border-hairline: #33333A;
+  --ink-primary: #FAFAFA;
+  --ink-secondary: #A8A8B0;
+  --accent-primary: #FF4D1F;
+  --accent-ink: #FF6A45;
+  --accent-bg: rgba(255, 77, 31, 0.14);
+  --status-ok: #10B981;
+  --status-ok-bg: rgba(16, 185, 129, 0.13);
+  --status-warn: #F59E0B;
+  --status-warn-bg: rgba(245, 158, 11, 0.14);
+  --status-danger: #F87171;
+  --status-danger-bg: rgba(248, 113, 113, 0.14);
+  --stage-grid: rgba(234, 234, 230, 0.06);
+  --stage-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.8), 0 10px 24px -12px rgba(0, 0, 0, 0.55);
+  --card-paper: #F7F5EF;
+  --card-paper-edge: #C8C4B8;
+  --card-ink: #111111;
+  --foil-base-1: #131316;
+  --foil-base-2: #25252B;
+  --foil-text: #F5E7CE;
+  color-scheme: dark;
+}
+
+/* Base Reset & Swiss Typographic Discipline */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  min-height: 100%;
+}
+
+.tnum,
+.font-mono,
+code,
+pre,
+kbd,
+input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp Swiss Focus Outline */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* View Transition Circular Theme Ripple */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-ripple 440ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes theme-ripple {
+  from {
+    clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+/* Custom Swiss Range Slider */
+input[type="range"].swiss-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--border-hairline);
+  border-radius: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].swiss-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 20px;
+  background: var(--ink-primary);
+  border: 2px solid var(--bg-canvas);
+  box-shadow: 0 0 0 1px var(--border-rule);
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), background-color 120ms ease;
+}
+
+input[type="range"].swiss-range::-webkit-slider-thumb:hover {
+  background: var(--accent-primary);
+  transform: scale(1.08);
+}
+
+input[type="range"].swiss-range::-moz-range-thumb {
+  width: 14px;
+  height: 20px;
+  border-radius: 0;
+  background: var(--ink-primary);
+  border: 2px solid var(--bg-canvas);
+  box-shadow: 0 0 0 1px var(--border-rule);
+  cursor: pointer;
+}
+
+/* Tactile Swiss Mechanical Detent Controls */
+.swiss-btn {
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+  will-change: transform;
+}
+
+.swiss-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.swiss-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.982);
+}
+
+.swiss-primary-btn {
+  background-color: var(--ink-primary);
+  color: var(--bg-canvas);
+  border: 1.5px solid var(--ink-primary);
+  position: relative;
+}
+
+.swiss-primary-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--accent-primary);
+  transform: scaleX(0.32);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.swiss-primary-btn:hover:not(:disabled)::after {
+  transform: scaleX(1);
+}
+
+/* Swiss Drafting Stage Background */
+.swiss-drafting-stage {
+  background-color: var(--bg-surface-1);
+  background-image:
+    linear-gradient(to right, var(--stage-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--stage-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ==========================================================================
+   Signature 3D Physical Print Mockup Stage (perspective 1200px)
+   ========================================================================== */
+
+.stage-3d-scene {
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+}
+
+.stage-3d-object {
+  transform-style: preserve-3d;
+  transform:
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(calc(var(--tilt-y, 0deg) + var(--flip-y, 0deg)))
+    translateZ(0);
+  transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform;
+}
+
+.stage-3d-object.is-tilting {
+  transition: transform 75ms linear;
+}
+
+.stage-3d-object.is-flipped {
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.card-face {
+  transform: rotateY(0deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Tactile Cotton Matte Card Texture */
+.substrate-matte-card {
+  background:
+    radial-gradient(
+      circle at var(--sheen-x, 50%) var(--sheen-y, 30%),
+      rgba(255, 255, 255, 0.7),
+      transparent 65%
+    ),
+    var(--card-paper);
+  box-shadow:
+    var(--stage-shadow),
+    inset 0 0 0 1px var(--card-paper-edge);
+}
+
+/* Brushed Metallic Foil Badge with Angle-Reactive Specular Light Sweep */
+.substrate-foil-badge {
+  background:
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(
+      var(--sheen-angle, 130deg),
+      #141417 0%,
+      #26262C 34%,
+      #3D3831 50%,
+      #222227 66%,
+      #111114 100%
+    );
+  box-shadow:
+    var(--stage-shadow),
+    inset 0 1px 0 rgba(255, 240, 215, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.7);
+}
+
+.foil-specular-sweep {
+  background: radial-gradient(
+    ellipse 60% 42% at var(--sheen-x, 50%) var(--sheen-y, 40%),
+    rgba(255, 232, 194, 0.32) 0%,
+    rgba(255, 255, 255, 0.08) 42%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Die-Cut Thermal Sticker on Waxed Liner with Corner Peel Lift */
+.substrate-thermal-liner {
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+  background-color: #DFDFD8;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.18);
+}
+
+.thermal-sticker-body {
+  position: relative;
+  background-color: #FFFFFF;
+  color: #111111;
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(17, 17, 17, 0.14);
+  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 240ms ease;
+}
+
+.thermal-sticker-peel {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(
+    315deg,
+    #DFDFD8 0%,
+    #DFDFD8 48%,
+    rgba(0, 0, 0, 0.22) 50%,
+    #F3F2EE 54%,
+    #FFFFFF 100%
+  );
+  transition: width 240ms cubic-bezier(0.23, 1, 0.32, 1), height 240ms cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+
+.substrate-thermal-liner:hover .thermal-sticker-peel {
+  width: 44px;
+  height: 44px;
+}
+
+.substrate-thermal-liner:hover .thermal-sticker-body {
+  transform: translate3d(-2px, -3px, 12px);
+  box-shadow: 0 22px 34px -14px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(17, 17, 17, 0.16);
+}
+
+/* Gallery Framed Poster */
+.substrate-poster-frame {
+  background: #141415;
+  padding: 12px;
+  box-shadow:
+    var(--stage-shadow),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.substrate-poster-mat {
+  background: #FBFBF8;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Swiss Geometric Loading Shimmer */
+@keyframes swiss-scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(300%);
+  }
+}
+
+.swiss-shimmer-bar {
+  animation: swiss-scanline 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Scannability Verification Ring Animation */
+@keyframes verify-ring-pop {
+  0% {
+    stroke-dashoffset: 113.1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.verify-ring-animate {
+  stroke-dasharray: 113.1;
+  animation: verify-ring-pop 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Crisp SVG Container Scaling */
+.qr-svg-host svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+
+  .stage-3d-object,
+  .stage-3d-object.is-tilting,
+  .stage-3d-object.is-flipped {
+    transition: none !important;
+    transform: rotateY(var(--flip-y, 0deg)) !important;
+  }
+
+  .swiss-btn,
+  .swiss-primary-btn::after,
+  .thermal-sticker-body,
+  .thermal-sticker-peel,
+  .swiss-shimmer-bar,
+  .verify-ring-animate {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Clean @media print Isolation for Print Sheet Mode */
+@media print {
+  @page {
+    margin: 6mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet-target {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+  }
+}

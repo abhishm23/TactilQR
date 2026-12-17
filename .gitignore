@@ -1,0 +1,15 @@
+# Dependencies & build output
+node_modules/
+dist/
+coverage/
+
+# Regenerated locally from node_modules/zxing-wasm via `npm run sync:wasm` / `postinstall`
+public/wasm/*.wasm
+
+# Local environment & OS noise
+.env
+.env.*
+*.local
+.DS_Store
+Thumbs.db
+*.log

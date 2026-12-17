@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies and sync local WASM
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Enforce 24 MiB asset ceiling & zero external CDN strings
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const MAX = 24 * 1024 * 1024;
+            let count = 0;
+            let largest = 0;
+            let wasmCount = 0;
+            const forbidden = /jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/i;
+            function walk(dir) {
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) walk(full);
+                else {
+                  count++;
+                  const size = fs.statSync(full).size;
+                  if (size > largest) largest = size;
+                  if (full.endsWith(".wasm")) wasmCount++;
+                  if (size > MAX) {
+                    console.error(`Asset exceeds 24 MiB ceiling: ${full} (${size} bytes)`);
+                    process.exit(1);
+                  }
+                  const text = fs.readFileSync(full).toString("utf8");
+                  const m = text.match(forbidden);
+                  if (m) {
+                    console.error(`Forbidden external CDN string (${m[0]}) found in ${full}`);
+                    process.exit(1);
+                  }
+                }
+              }
+            }
+            walk("dist");
+            if (wasmCount === 0) {
+              console.error("Missing self-hosted .wasm assets in dist/wasm/");
+              process.exit(1);
+            }
+            console.log(`Static asset gate passed: ${count} files (${wasmCount} wasm), max ${(largest / 1024).toFixed(1)} KiB`);
+          '
